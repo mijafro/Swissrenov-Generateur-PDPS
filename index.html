@@ -1354,6 +1354,7 @@ function ouvrirFichier(f) {
   const pdf = /\.pdf$/i.test(f.name) || f.type === "application/pdf";
   (pdf ? f.arrayBuffer().then(saisieDePdf) : f.text().then((t) => { try { return JSON.parse(t); } catch (x) { return null; } })).then((d) => {
     if (d && !d.saisie) { const L = pdpsFenetre(d); if (L.length) { importerFenetre(L, pdf); return; } }
+    if (d && d.format === "swissrenov.fenetre.entrees" && !d.pdps) { info("C'est une saisie du calculateur fenêtre (les entrées, sans le PDPS) : ouvrez-la dans le calculateur fenêtre. Ici, ouvrez plutôt la fiche PDF du calculateur ou son JSON PDPS."); return; }
     if (!d || !d.saisie) { info(pdf ? "Ce PDF ne contient pas de saisie rechargeable : il vient d'un autre outil, ou d'une version antérieure du générateur (1.4) ou du calculateur fenêtre (1.2.1). Ouvrez plutôt son JSON." : "Ce fichier n'est ni une fiche du générateur ni un PDPS du calculateur fenêtre."); return; }
     fermerVariante(); fermerListe();
     E = migrerLignes(migrerStatuts(Object.assign(D(), d.saisie))); if (!E.uid) E.uid = nouvelUid(); rangerFiche();
