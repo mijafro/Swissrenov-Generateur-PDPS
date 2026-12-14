@@ -726,9 +726,9 @@ function calculer() {
     if (!vide(l.q) && !isFinite(nb(l.q))) al.push(/\{e\}/.test(l.q) ? `${nom} : la quantité {e} demande le paramètre d'épaisseur e.` : `${nom} : quantité « ${l.q} » illisible (un nombre, avec virgule ou point).`);
     if (b !== "autre" && !vide(l.id) && !j) al.push(`${nom} : donnée KBOB « ${l.id} » introuvable.`);
     if (j) {
-      if (/^05\.00[4-7]$/.test(j.id)) al.push(`${nom} : ${j.id} est au m² de cadre VISIBLE. La quantité doit être un cadre visible (≈ 0,17 à 0,36 m² par m² de vide de baie), jamais une part de cadre de la fenêtre. Au m² de vide de baie, utiliser 05.029–05.032.`);
-      if (/^05\.03[0-2]$|^05\.029$/.test(j.id) && /part|%/.test(l.nom || "")) al.push(`${nom} : ${j.id} est au m² de vide de baie et s'applique à tout le vide de baie : ne pas lui appliquer une part de cadre.`);
-      if (/^91\.(029|030|031|105)$/.test(j.id)) al.push(`${nom} : ${j.id} est une élimination au m² de VIDE DE BAIE (ouverture murale) (pas au m² de cadre).`);
+      if (/^05\.00[4-7]$/.test(j.id) && l.origine !== "fenetre") al.push(`${nom} : ${j.id} est au m² de cadre VISIBLE. La quantité doit être un cadre visible (≈ 0,17 à 0,36 m² par m² de vide de baie), jamais une part de cadre de la fenêtre. Au m² de vide de baie, utiliser 05.029–05.032.`);
+      if (/^05\.03[0-2]$|^05\.029$/.test(j.id) && /part|%/.test(l.nom || "") && l.origine !== "fenetre") al.push(`${nom} : ${j.id} est au m² de vide de baie et s'applique à tout le vide de baie : ne pas lui appliquer une part de cadre.`);
+      if (/^91\.(029|030|031|105)$/.test(j.id) && l.origine !== "fenetre") al.push(`${nom} : ${j.id} est une élimination au m² de VIDE DE BAIE (ouverture murale) (pas au m² de cadre).`);
     }
     if ((b === "compo" || b === "existant") && j && !vide(l.q)) {
       const cv = convMasse(l);
@@ -751,7 +751,7 @@ function calculer() {
       if ((l.phase === "A5.1" || l.phase === "C") && estMat(j) && l.champ === "fab") al.push(`${nom} : une fin de vie doit prendre la donnée d'élimination.`);
       if (j.unite === "kg" && UL[String(l.uq || "").trim()] && !convSaisie(l) && convAuto(l) == null) al.push(`${nom} : ${j.fr} : masse volumique à saisir dans la conversion${j.plage ? ` (KBOB : ${nf(j.plage[0], 0)} à ${nf(j.plage[1], 0)} kg/m³)` : ""} ; sans elle, la quantité est comptée en kg.`);
       const ca = convAuto(l); if (ca != null && convSaisie(l) && isFinite(nb(l.conv)) && Math.abs(nb(l.conv) / ca - 1) > 0.02 && vide(l.just)) al.push(`${nom} : conversion ${nf(nb(l.conv), 4)} au lieu de ${nf(ca, 4)} (masse volumique KBOB ${nf(j.densite, 0)} kg/m³) : indiquer la justification.`);
-      if (l.phase === "A1-A3" && estMat(j) && !l.paire) { const k = qteUD(l);
+      if (l.phase === "A1-A3" && estMat(j) && !l.paire && l.origine !== "fenetre") { const k = qteUD(l);
         if (k > 0 && !eff.some(({ c }) => c.phase === "C" && c.type === "KBOB" && (c.id === l.id || c.id === j.idElim) && Math.abs(c.k / k - 1) < 0.01)) al.push(`${nom} : ${j.id} ${j.fr} en fabrication sans élimination future de même quantité.`); }
       if (l.mode === "total" && !(nb(E.quantiteTotale) > 0)) al.push(`${nom} : quantité totale de l'UD manquante.`);
     }
