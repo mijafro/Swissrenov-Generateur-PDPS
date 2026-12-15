@@ -769,7 +769,12 @@ function calculer() {
   if (E.type === "S" && !CAT[E.cat].type && E.statuts.includes("NOUVEAU")) al.push("Type S (service) pour un produit NOUVEAU : vérifier le type (P pour un produit mis en place).");
   if (!E.quantiteReference) al.push("Quantité de référence non définie : la plateforme ne pourra pas calculer l'impact de l'élément.");
   if (String(E.ide || "").replace(/\D/g, "") === "109815753") al.push("Numéro IDE CHE-109.815.753 : c'est l'exemple de la note Normalisation. Indiquer celui de votre entreprise, ou laisser vide.");
-  if (/chat ?gpt|\bIA\b|intelligence artificielle/i.test([E.description, ...Object.values(E.hyp || {}), ...E.lignes.map((l) => (l.nom || "") + " " + (l.just || ""))].join(" "))) al.push("Une valeur est dite estimée par une IA : ce n'est pas une source. Indiquer la référence vérifiable (fiche technique, devis, rendement d'entreprise, publication).");
+  { const RX_IA = /chat ?gpt|\bIA\b|\bLLM\b|intelligence artificielle/i, txt = (l) => (l.nom || "") + " " + (l.just || "");
+    let nAutre = 0, impactIA = false;
+    E.lignes.forEach((l) => { if (blocDe(l) !== "autre") return; nAutre++;
+      if (l.type !== "KBOB" && RX_IA.test(txt(l))) { impactIA = true; al.push(`Inventaire, autre flux ${nAutre} : valeur d'impact issue d'un outil d'IA, interdite (G-ACV § 7.3). Reprendre GES, NRE et UBP dans la KBOB, un Rechner ou un PDPS validé.`); } });
+    if (!impactIA && RX_IA.test([E.description, ...Object.values(E.hyp || {}), ...E.lignes.map(txt)].join(" ")))
+      al.push("Une quantité est dite estimée avec un outil d'IA : c'est admis pour une donnée d'inventaire si la justification donne le raisonnement ou les sources initiales vérifiées (fiche technique, référence commerciale, norme). Sans source vérifiée, déclarer la représentativité « Estimation » (G-ACV § 7.3)."); }
   return { r, al };
 }
 const ideNum = () => String(E.ide || "").replace(/\D/g, "") || "000000000";
