@@ -28,7 +28,7 @@ Les phases suivent le guide G-ACV : fabrication A1–A3, transport complémentai
 
 ## Versions
 
-- **1.6.0** (16 décembre 2026) : phase « Activités de chantier » (A5) au lieu de « Fin de vie (présent) » (A5.1) ; fiches « Montage ou démontage » ; champ « Remarques générales » ; masse volumique au lieu de la masse linéique (poutre ou poteau) ; champs de caractéristiques techniques obligatoires ; format PDPS 1.1.
+- **1.6.0** (16 décembre 2026) : phase « Activités de chantier » (A5) au lieu de « Fin de vie (présent) » (A5.1) ; fiches « Montage ou démontage » ; champ « Remarques générales » ; masse volumique au lieu de la masse linéique (poutre ou poteau) ; champs de caractéristiques techniques obligatoires (« N/A » si un champ ne s'applique pas) ; format PDPS 1.1.
 - **1.5.1** : ouverture de dossiers ; fiches du calculateur fenêtre sans fausses erreurs ; alerte sur les valeurs d'impact issues d'une IA.
 
 ## Contenu du dépôt
