@@ -1,6 +1,6 @@
 # Générateur de PDPS SwissRenov
 
-Création des fiches PDPS (passeports digitaux de produits et de services) du projet SwissRenov, pour toutes les catégories du guide G-ACV, alignées sur la note « Normalisation » de la maquette BIM. Version 1.6.0, données KBOB 2009/1:2022 v8.02, aligné sur le guide G-ACV v6 (décembre 2026).
+Création des fiches PDPS (passeports digitaux de produits et de services) du projet SwissRenov, pour toutes les catégories du guide G-ACV, alignées sur la note « Normalisation » de la maquette BIM. Version 1.7.0, données KBOB 2009/1:2022 v8.02, aligné sur le guide G-ACV v6 (décembre 2026).
 
 L'outil tient en une seule page : ouvrir `index.html` dans un navigateur. Il fonctionne sans serveur et sans connexion.
 
@@ -28,6 +28,7 @@ Les phases suivent le guide G-ACV : fabrication A1–A3, transport complémentai
 
 ## Versions
 
+- **1.7.0** (16 décembre 2026) : onglet Inventaire en six blocs, dans l'ordre du chantier ; « Déconstruction de l'existant » en premier ; nouveau bloc « PDPS de la bibliothèque » (une fiche complète de Mes fiches, reprise avec une quantité par UD, toutes phases ; le JSON donne `pdpsInclus` et l'inventaire repris).
 - **1.6.0** (16 décembre 2026) : phase « Activités de chantier » (A5) au lieu de « Fin de vie (présent) » (A5.1) ; fiches « Montage ou démontage » ; champ « Remarques générales » ; masse volumique au lieu de la masse linéique (poutre ou poteau) ; champs de caractéristiques techniques obligatoires (« N/A » si un champ ne s'applique pas) ; format PDPS 1.1.
 - **1.5.1** : ouverture de dossiers ; fiches du calculateur fenêtre sans fausses erreurs ; alerte sur les valeurs d'impact issues d'une IA.
 
