@@ -1,6 +1,6 @@
 # Générateur de PDPS SwissRenov
 
-Création des fiches PDPS (passeports digitaux de produits et de services) du projet SwissRenov, pour toutes les catégories du guide G-ACV, alignées sur la note « Normalisation » de la maquette BIM. Version 1.9.0, données KBOB 2009/1:2022 v8.02, aligné sur le guide G-ACV v6 (décembre 2026).
+Création des fiches PDPS (passeports digitaux de produits et de services) du projet SwissRenov, pour toutes les catégories du guide G-ACV, alignées sur la note « Normalisation » de la maquette BIM. Version 1.10.0, données KBOB 2009/1:2022 v8.02, aligné sur le guide G-ACV v6 (décembre 2026).
 
 L'outil tient en une seule page : ouvrir `index.html` dans un navigateur. Il fonctionne sans serveur et sans connexion.
 
@@ -31,6 +31,7 @@ Les phases suivent le guide G-ACV ; dans l'inventaire, elles viennent du bloc : 
 
 ## Versions
 
+- **1.10.0** (17 décembre 2026) : codes de catégorie BIM à trois lettres (DAL dalle, POU poutre, POT poteau, MUR mur, CHP charpente, FEN fenêtre, POR porte, CVT couverture, DIS système de distribution) ; une fiche aux anciens codes à deux lettres est convertie à l'ouverture (fichier, dossier, Mes fiches) ; format PDPS 1.3. Aucun résultat ne change.
 - **1.9.0** (17 décembre 2026) : documents justificatifs (PDF, Word, Excel ; plusieurs fichiers ou un dossier) reliés à la fiche par leur empreinte SHA-256, dans le .zip de la fiche et l'export de Mes fiches, cités sur la fiche PDF ; champ « Version de la fiche » ; format PDPS 1.2. Un texte qui renvoie au justificatif sans justificatif joint met la fiche en « Manques ». Aucune fiche existante ne change de résultat ni d'état.
 - **1.8.0** (16 décembre 2026) : inventaire en sept blocs, chacun lié à un lieu et à un moment (déconstruction de l'existant ; matériaux mis en place ou conservés ; fabrication en usine ou en atelier ; transport vers le chantier ; mise en œuvre et travaux sur place ; PDPS de la bibliothèque ; valeurs d'autres outils). La phase vient du bloc ; aucune fiche ne change de résultat. Correctifs du même jour : la masse des matériaux reste juste quand Mes fiches ou la bibliothèque sont ouvertes ; pied de fiche sans date vide.
 - **1.7.0** (16 décembre 2026) : onglet Inventaire en six blocs, dans l'ordre du chantier ; « Déconstruction de l'existant » en premier ; nouveau bloc « PDPS de la bibliothèque » (une fiche complète de Mes fiches, reprise avec une quantité par UD, toutes phases ; le JSON donne `pdpsInclus` et l'inventaire repris).
