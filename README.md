@@ -1,6 +1,6 @@
 # Générateur de PDPS SwissRenov
 
-Création des fiches PDPS (passeports digitaux de produits et de services) du projet SwissRenov, pour toutes les catégories du guide G-ACV, alignées sur la note « Normalisation » de la maquette BIM. Version 1.8.0, données KBOB 2009/1:2022 v8.02, aligné sur le guide G-ACV v6 (décembre 2026).
+Création des fiches PDPS (passeports digitaux de produits et de services) du projet SwissRenov, pour toutes les catégories du guide G-ACV, alignées sur la note « Normalisation » de la maquette BIM. Version 1.9.0, données KBOB 2009/1:2022 v8.02, aligné sur le guide G-ACV v6 (décembre 2026).
 
 L'outil tient en une seule page : ouvrir `index.html` dans un navigateur. Il fonctionne sans serveur et sans connexion.
 
@@ -23,13 +23,15 @@ L'outil tient en une seule page : ouvrir `index.html` dans un navigateur. Il fon
 - **Ouvrir** :
   - une fiche du générateur, en JSON ou en PDF ;
   - un PDPS du calculateur fenêtre SwissRenov : JSON PDPS, lot JSON ou fiche PDF de la version 1.2.1 ou suivante. L'inventaire par UD est repris ligne par ligne, avec les mêmes résultats.
-- **Exports** : PDPS en JSON (format `swissrenov.pdps` 1.1, commun avec le calculateur fenêtre) et en PDF, un .zip par fiche ; résultats à copier dans un tableur. L'inventaire ACV (SimaPro, Brightway, EcoSpold 1) se tire du PDF ou du JSON avec le convertisseur PDPS → inventaire ACV SwissRenov.
+- **Documents justificatifs** (facultatifs) : PDF, Word ou Excel, plusieurs fichiers ou un dossier entier, joints dans l'onglet 3, Fiche PDPS, sous le bouton de téléchargement (rappel en fin d'onglet Inventaire). Chaque fichier a une empreinte SHA-256, un titre, une version, une diffusion (expert.e SwissRenov seulement ou publique) et les points qu'il justifie. Les fichiers restent dans le navigateur (IndexedDB) ; à l'ouverture d'un dossier, ils sont reliés à leur fiche par l'empreinte, et un fichier modifié ou manquant est signalé.
+- **Exports** : PDPS en JSON (format `swissrenov.pdps` 1.2 ; les fiches 1.0 et 1.1 du générateur et du calculateur fenêtre s'ouvrent) et en PDF, un .zip par fiche avec le dossier `<identifiant>_justificatifs` ; résultats à copier dans un tableur. L'inventaire ACV (SimaPro, Brightway, EcoSpold 1) se tire du PDF ou du JSON avec le convertisseur PDPS → inventaire ACV SwissRenov.
 - **Catégories** : 13 catégories du G-ACV v6 ; « Poutre ou poteau » se déclare au m³, au kg ou au m² de surface traitée (protection, peinture).
 
 Les phases suivent le guide G-ACV ; dans l'inventaire, elles viennent du bloc : fabrication A1–A3, transport complémentaire A4, activités de chantier A5 (dépose et élimination aujourd'hui de l'existant, montage, pose et mise en œuvre), élimination (future) C1–C4. Pas de module D. Une fiche enregistrée avant la version 1.6.0 est reprise à l'ouverture : la phase A5.1 devient A5 et la masse linéique passe dans les remarques générales.
 
 ## Versions
 
+- **1.9.0** (17 décembre 2026) : documents justificatifs (PDF, Word, Excel ; plusieurs fichiers ou un dossier) reliés à la fiche par leur empreinte SHA-256, dans le .zip de la fiche et l'export de Mes fiches, cités sur la fiche PDF ; champ « Version de la fiche » ; format PDPS 1.2. Un texte qui renvoie au justificatif sans justificatif joint met la fiche en « Manques ». Aucune fiche existante ne change de résultat ni d'état.
 - **1.8.0** (16 décembre 2026) : inventaire en sept blocs, chacun lié à un lieu et à un moment (déconstruction de l'existant ; matériaux mis en place ou conservés ; fabrication en usine ou en atelier ; transport vers le chantier ; mise en œuvre et travaux sur place ; PDPS de la bibliothèque ; valeurs d'autres outils). La phase vient du bloc ; aucune fiche ne change de résultat. Correctifs du même jour : la masse des matériaux reste juste quand Mes fiches ou la bibliothèque sont ouvertes ; pied de fiche sans date vide.
 - **1.7.0** (16 décembre 2026) : onglet Inventaire en six blocs, dans l'ordre du chantier ; « Déconstruction de l'existant » en premier ; nouveau bloc « PDPS de la bibliothèque » (une fiche complète de Mes fiches, reprise avec une quantité par UD, toutes phases ; le JSON donne `pdpsInclus` et l'inventaire repris).
 - **1.6.0** (16 décembre 2026) : phase « Activités de chantier » (A5) au lieu de « Fin de vie (présent) » (A5.1) ; fiches « Montage ou démontage » ; champ « Remarques générales » ; masse volumique au lieu de la masse linéique (poutre ou poteau) ; champs de caractéristiques techniques obligatoires (« N/A » si un champ ne s'applique pas) ; format PDPS 1.1.
